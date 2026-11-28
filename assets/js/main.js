@@ -560,8 +560,23 @@
           gsap.to($('.hero__content', hero), { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
           gsap.to($('.hero__bg', hero), { scale: .94, borderRadius: 40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
         }
+        const hx = $('.hx', root);
+        if (hx) {
+          gsap.to($('.hx__inner', hx), { yPercent: -14, opacity: .15, ease: 'none', scrollTrigger: { trigger: hx, start: 'top top', end: 'bottom top', scrub: true } });
+          gsap.to(hx, { scale: .95, ease: 'none', scrollTrigger: { trigger: hx, start: 'top top', end: 'bottom top', scrub: true } });
+        }
         const ph = $('.phero__media img', root);
         if (ph) gsap.fromTo(ph, { yPercent: -8 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: ph.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+        // City Hall: the photo opens out of an arched window
+        $$('.phero--arch .phero__media', root).forEach(m => ScrollTrigger.create({
+          trigger: m, start: 'top 88%', end: 'top 12%', scrub: true,
+          onUpdate: s => m.style.setProperty('--a', s.progress.toFixed(3))
+        }));
+        // Family: the deck of prints fans out
+        $$('[data-deck]', root).forEach(d => ScrollTrigger.create({
+          trigger: d, start: 'top 92%', end: 'bottom 25%', scrub: .6,
+          onUpdate: s => d.style.setProperty('--s', (.35 + s.progress * .65).toFixed(3))
+        }));
         $$('.timeline', root).forEach(tl => {
           const line = $('.timeline__line', tl);
           if (line) gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 80%', end: 'bottom 55%', scrub: true } });
@@ -627,6 +642,86 @@
         words[i].classList.add('is-on');
       }, 2300);
     });
+
+    /* Home hero: her photos pop out as prints (cursor, tap, or on their own) */
+    $$('[data-trail]', root).forEach(hero => {
+      const layer = $('.hx__trail', hero);
+      if (reduce || !layer || !hero.dataset.pool) { hero.classList.add('is-static'); return; }
+      const small = innerWidth < 700;
+      const names = hero.dataset.pool.split(',');
+      const pool = (small ? names.slice(0, 12) : names).map(n => `assets/img/${n}-800.webp`);
+      const cache = {};
+      const load = i => { const src = pool[i % pool.length]; if (!cache[src]) { const im = new Image(); im.decoding = 'async'; im.src = src; cache[src] = im; } };
+      [0, 1, 2, 3].forEach(load);
+      let k = 0, live = 0, lastX = -1e3, lastY = -1e3, lastMove = -1e4, visible = true;
+      const foot = $('.hx__foot', hero);
+      const footTop = () => foot ? foot.offsetTop : hero.clientHeight;
+      const spawn = (x, y) => {
+        if (live >= (small ? 6 : 11)) return;
+        const src = pool[k % pool.length]; load(k + 4); k++;
+        const fig = document.createElement('figure'); fig.className = 'hx__print';
+        fig.style.left = x + 'px'; fig.style.top = y + 'px';
+        fig.style.setProperty('--r', (Math.random() * 18 - 9).toFixed(1) + 'deg');
+        const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = src; fig.appendChild(im);
+        layer.appendChild(fig); live++;
+        const gone = () => { if (fig.isConnected) fig.remove(); live = Math.max(0, live - 1); };
+        const show = () => requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.add('is-in')));
+        if (im.complete) show(); else { im.onload = show; im.onerror = gone; }
+        setTimeout(() => { fig.classList.add('is-out'); setTimeout(gone, 800); }, small ? 2000 : 1600);
+      };
+      const auto = () => {
+        if (!visible || document.hidden || performance.now() - lastMove < 2200) return;
+        const r = hero.getBoundingClientRect(), maxY = footTop() - 50;
+        let x, y, n = 0;
+        do { x = r.width * (.07 + Math.random() * .86); y = r.height * .14 + Math.random() * (maxY - r.height * .14); n++; }
+        while (n < 10 && x > r.width * .22 && x < r.width * .78 && y > r.height * .08 && y < r.height * .72);
+        spawn(x, y);
+      };
+      readyP.then(() => { if (!root.isConnected) return; hero.classList.add('is-live'); later(() => { auto(); every(auto, small ? 900 : 700); }, 900); });
+      if (fine) hero.addEventListener('mousemove', e => {
+        const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        lastMove = performance.now();
+        if (y > footTop() - 30) return;
+        if (Math.hypot(x - lastX, y - lastY) > 105) { lastX = x; lastY = y; spawn(x, y); }
+      });
+      hero.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' || e.target.closest('a, button')) return;
+        const r = hero.getBoundingClientRect(), y = e.clientY - r.top; lastMove = performance.now();
+        if (y < footTop() - 30) spawn(e.clientX - r.left, y);
+      });
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting)); io.observe(hero); onCleanup(() => io.disconnect()); }
+    });
+
+    /* Marquees and film strips that react to scroll speed and direction */
+    const veloRows = $$('.marquee__track, [data-velo]', root);
+    if (veloRows.length && !reduce) {
+      const rows = veloRows.map(r => {
+        r.classList.add('velo-on');
+        const o = { r, x: 0, vis: true, base: +(r.dataset.speed || (r.classList.contains('marquee__track') ? 46 : 28)), dir: r.closest('.marquee--rev') ? -1 : +(r.dataset.velo || 1) };
+        if (o.dir < 0) o.x = -r.scrollWidth / 4;
+        return o;
+      });
+      let lastSY = scrollY, vel = 0, sdir = 1, last = performance.now(), raf;
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { const o = rows.find(q => q.r === en.target); if (o) o.vis = en.isIntersecting; })) : null;
+      rows.forEach(o => io && io.observe(o.r));
+      const tick = now => {
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        const dy = scrollY - lastSY; lastSY = scrollY;
+        vel += (dy - vel) * .12;
+        if (Math.abs(dy) > .5) sdir = dy > 0 ? 1 : -1;
+        const boost = Math.min(Math.abs(vel) * .5, 12);
+        rows.forEach(o => {
+          if (!o.vis) return;
+          const half = o.r.scrollWidth / 2; if (!half) return;
+          o.x -= o.base * o.dir * sdir * (1 + boost) * dt;
+          if (o.x <= -half) o.x += half; else if (o.x > 0) o.x -= half;
+          o.r.style.transform = `translate3d(${o.x.toFixed(2)}px,0,0)`;
+        });
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      onCleanup(() => { cancelAnimationFrame(raf); io && io.disconnect(); });
+    }
 
     /* Expanding panels */
     $$('[data-panels]', root).forEach(wrap => {

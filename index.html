@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=3.0.1">
+<link rel="stylesheet" href="assets/css/style.css?v=4.0.0">
 <script>(function(d){d.classList.replace('no-js','js');try{if(sessionStorage.getItem('dp-nav'))d.classList.add('is-entering');if(sessionStorage.getItem('dp-pre'))d.classList.add('no-pre')}catch(e){}})(document.documentElement)</script>
 <script>window.DP_CONFIG={"email": "lydia@danillerphotography.com", "formEndpoint": ""}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://danillerphotography.codebunny.net/#business", "name": "Daniller Photography", "url": "https://danillerphotography.codebunny.net/", "image": "https://danillerphotography.codebunny.net/assets/og/index.jpg", "description": "Playful documentary photography for weddings, San Francisco City Hall ceremonies and families, by Lydia Daniller.", "email": "lydia@danillerphotography.com", "founder": {"@type": "Person", "name": "Lydia Daniller", "jobTitle": "Photographer"}, "areaServed": ["San Francisco Bay Area", "Los Angeles"], "address": {"@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/danillerphotography/", "https://www.facebook.com/DanillerPhotography/"]}</script>
@@ -66,42 +66,32 @@
   <div class="preloader__bar"></div>
 </div>
 
-<!-- ============ HERO ============ -->
-<section class="hero" aria-label="Introduction">
-  <div class="hero__bg">
-    <div class="hero__slide is-on"><img src="assets/img/hero-jump-1600.webp" srcset="assets/img/hero-jump-800.webp 800w, assets/img/hero-jump-1600.webp 1500w" sizes="100vw" width="1500" height="1000" alt="A couple leaping for joy in a golden field under a blue sky" loading="eager" fetchpriority="high" decoding="async"></div>
-    <div class="hero__slide"><img src="assets/img/ch-dome-couple-1600.webp" srcset="assets/img/ch-dome-couple-800.webp 800w, assets/img/ch-dome-couple-1600.webp 1500w" sizes="100vw" width="1500" height="1000" alt="Newlyweds embracing in front of the San Francisco City Hall dome" loading="lazy" decoding="async"></div>
-    <div class="hero__slide"><img src="assets/img/lips-mural-1600.webp" srcset="assets/img/lips-mural-800.webp 800w, assets/img/lips-mural-1600.webp 1500w" sizes="100vw" width="1500" height="1000" alt="A couple kissing in front of a giant red lips mural" loading="lazy" decoding="async"></div>
-    <div class="hero__slide"><img src="assets/img/groomsmen-jump-1600.webp" srcset="assets/img/groomsmen-jump-800.webp 800w, assets/img/groomsmen-jump-1600.webp 1500w" sizes="100vw" width="1500" height="1000" alt="Groomsmen jumping mid-air against a blue sky" loading="lazy" decoding="async"></div>
-  </div>
-
-  <a class="hero__card" href="weddings.html#nicasio" data-cursor="View" data-reveal style="--d:.6s">
+<!-- ============ HERO: photo trail ============ -->
+<section class="hx" aria-label="Introduction" data-trail data-pool="hero-jump,groomsmen-jump,lips-mural,ch-doors-burst,picnic-laugh,ch-chihuahuas,cake-kid,unicorn,dance-kick,fam-jump-cat,red-umbrella,heart-mural,ch-fistbump,chair-lift,bride-surf,fam-upside,tiger-mural,confetti-exit,sunglasses,nicasio-twirl" data-note="A hero made of her photos||Move the cursor (or tap on a phone) and Lydia&rsquo;s joyful moments pop out as prints. It plays on its own too. It says &ldquo;playful documentary&rdquo; in two seconds, using only her work.">
+  <div class="hx__static" aria-hidden="true"><figure class="hx__print" style="left:7%;top:30%;--r:-8deg"><img src="assets/img/hero-jump-1600.webp" srcset="assets/img/hero-jump-800.webp 800w, assets/img/hero-jump-1600.webp 1500w" sizes="220px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></figure><figure class="hx__print" style="left:93%;top:36%;--r:7deg"><img src="assets/img/ch-chihuahuas-1600.webp" srcset="assets/img/ch-chihuahuas-800.webp 800w, assets/img/ch-chihuahuas-1600.webp 1500w" sizes="220px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></figure><figure class="hx__print" style="left:11%;top:63%;--r:6deg"><img src="assets/img/lips-mural-1600.webp" srcset="assets/img/lips-mural-800.webp 800w, assets/img/lips-mural-1600.webp 1500w" sizes="220px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></figure><figure class="hx__print" style="left:90%;top:66%;--r:-6deg"><img src="assets/img/fam-jump-cat-1600.webp" srcset="assets/img/fam-jump-cat-800.webp 800w, assets/img/fam-jump-cat-1600.webp 1500w" sizes="220px" width="1500" height="1500" alt="" loading="lazy" decoding="async"></figure><figure class="hx__print" style="left:26%;top:10%;--r:-4deg"><img src="assets/img/cake-kid-1600.webp" srcset="assets/img/cake-kid-800.webp 800w, assets/img/cake-kid-1600.webp 1500w" sizes="220px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></figure></div>
+  <div class="hx__trail" aria-hidden="true"></div>
+  <a class="hero__card hx__card" href="weddings.html#nicasio" data-cursor="View" data-reveal style="--d:.6s">
     <div class="hero__card-media"><img src="assets/img/nicasio-twirl-1600.webp" srcset="assets/img/nicasio-twirl-800.webp 533w, assets/img/nicasio-twirl-1600.webp 1067w" sizes="300px" width="1067" height="1600" alt="A groom twirls his bride outside the Nicasio fire station" loading="lazy" decoding="async"></div>
     <div class="hero__card-body">
       <div><span class="label">Latest story</span><strong>Rancho Nicasio, West Marin</strong></div>
       <span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
     </div>
   </a>
-
-  <div class="hero__inner">
-    <div class="hero__content">
-      <div>
-        <p class="label hero__eyebrow" data-reveal><i class="dot"></i>Documentary wedding photography &middot; San Francisco</p>
-        <h1 class="h-display hero__title" data-split>
-          <span class="line"><span class="hero__rot" data-rotator data-nosplit><span class="is-on">Joy,</span><span>Giggles,</span><span>Smooches,</span><span>Happy tears,</span></span></span>
-          <span class="line">reflected</span>
-          <span class="line">by <em>love.</em></span>
-        </h1>
-      </div>
-    </div>
-
-    <div class="hero__foot" data-reveal style="--d:.5s">
-      <p>City Hall ceremonies, Bay Area weddings, elopements and families, photographed like a good friend with a great eye. Twenty years in, and still giggling at the edit.</p>
-      <div class="hero__count"><span data-hero-count>01</span> / 04 <div class="hero__dots" aria-label="Slideshow" style="display:inline-flex;margin-left:12px;vertical-align:middle"><button type="button" class="is-on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button></div></div>
-      <div class="btn-row">
-        <a class="btn btn--poppy" href="contact.html" data-magnetic><span>Check your date</span><i class="btn__dot"></i></a>
-        <a class="btn btn--ghost hide-m" href="city-hall.html" style="color:var(--ivory)">See the work</a>
-      </div>
+  <div class="hx__inner">
+    <p class="label hx__eyebrow" data-reveal><i class="dot"></i>Playful documentary photography &middot; San Francisco &amp; beyond</p>
+    <h1 class="hx__title" data-split>
+      <span class="hx__line"><span class="hero__rot" data-rotator data-nosplit><span class="is-on">Joy,</span><span>Giggles,</span><span>Smooches,</span><span>Happy tears,</span></span></span>
+      <span class="hx__line">reflected</span>
+      <span class="hx__line">by <em>love.</em></span>
+    </h1>
+    <p class="hx__hint label" aria-hidden="true" data-reveal style="--d:.5s"><span class="hx__hint-fine">Move your cursor</span><span class="hx__hint-touch">Tap anywhere</span> to make memories</p>
+  </div>
+  <div class="hx__foot" data-reveal style="--d:.4s">
+    <p>City Hall ceremonies, Bay Area weddings, elopements and families, photographed like a good friend with a great eye. Twenty years in, and still giggling at the edit.</p>
+    <div class="hx__stats"><span><b>100+</b>City Hall weddings</span><span><b>20</b>years</span><span><b>24h</b>reply</span></div>
+    <div class="btn-row">
+      <a class="btn btn--poppy" href="contact.html" data-magnetic><span>Check your date</span><i class="btn__dot"></i></a>
+      <a class="btn btn--ghost hide-m" href="city-hall.html" style="color:var(--ivory)">City Hall weddings</a>
     </div>
   </div>
 </section>
@@ -276,13 +266,13 @@
       <p class="lede muted" data-reveal>Lederhosen in Tyrol, mist under an oak tree, a cable car to Baker Beach. Hover a story, then step inside.</p>
     </div>
     <div class="hlist" data-hlist data-note="Love stories with previews||Each wedding is one row; on a computer a photo follows the cursor as you hover. Every row opens that story on the Weddings page.">
-      <a class="hlist__row" href="weddings.html#alps" data-img="assets/img/alps-800.webp" data-reveal><span class="hlist__num">01</span><span class="hlist__name">Austrian Alps</span><span class="hlist__loc">Tyrol, Austria</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#nicasio" data-img="assets/img/nicasio-twirl-800.webp" data-reveal><span class="hlist__num">02</span><span class="hlist__name">Rancho Nicasio</span><span class="hlist__loc">West Marin</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#city-club" data-img="assets/img/city-club-800.webp" data-reveal><span class="hlist__num">03</span><span class="hlist__name">The City Club</span><span class="hlist__loc">San Francisco</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#piedmont" data-img="assets/img/piedmont-bride-800.webp" data-reveal><span class="hlist__num">04</span><span class="hlist__name">Piedmont Hall</span><span class="hlist__loc">East Bay Redwoods</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#cable-car" data-img="assets/img/cable-car-800.webp" data-reveal><span class="hlist__num">05</span><span class="hlist__name">Classic Cable Car</span><span class="hlist__loc">Fort Point to Baker Beach</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#golden-gate-club" data-img="assets/img/golden-gate-club-800.webp" data-reveal><span class="hlist__num">06</span><span class="hlist__name">Golden Gate Club</span><span class="hlist__loc">San Francisco Presidio</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#oak-tree" data-img="assets/img/oak-tree-800.webp" data-reveal><span class="hlist__num">07</span><span class="hlist__name">Love Under the Oak Tree</span><span class="hlist__loc">Northern California</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#alps" data-img="assets/img/alps-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/alps-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">01</span><span class="hlist__name">Austrian Alps</span><span class="hlist__loc">Tyrol, Austria</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#nicasio" data-img="assets/img/nicasio-twirl-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/nicasio-twirl-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">02</span><span class="hlist__name">Rancho Nicasio</span><span class="hlist__loc">West Marin</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#city-club" data-img="assets/img/city-club-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/city-club-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">03</span><span class="hlist__name">The City Club</span><span class="hlist__loc">San Francisco</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#piedmont" data-img="assets/img/piedmont-bride-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/piedmont-bride-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">04</span><span class="hlist__name">Piedmont Hall</span><span class="hlist__loc">East Bay Redwoods</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#cable-car" data-img="assets/img/cable-car-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/cable-car-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">05</span><span class="hlist__name">Classic Cable Car</span><span class="hlist__loc">Fort Point to Baker Beach</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#golden-gate-club" data-img="assets/img/golden-gate-club-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/golden-gate-club-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">06</span><span class="hlist__name">Golden Gate Club</span><span class="hlist__loc">San Francisco Presidio</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      <a class="hlist__row" href="weddings.html#oak-tree" data-img="assets/img/oak-tree-800.webp" data-reveal><span class="hlist__thumb" aria-hidden="true"><img src="assets/img/oak-tree-800.webp" alt="" loading="lazy" decoding="async" width="64" height="80"></span><span class="hlist__num">07</span><span class="hlist__name">Love Under the Oak Tree</span><span class="hlist__loc">Northern California</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -456,6 +446,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=3.0.1"></script>
+<script src="assets/js/main.js?v=4.0.0"></script>
 </body>
 </html>

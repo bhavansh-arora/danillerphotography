@@ -6,7 +6,7 @@ A static, multi-page site with no backend, served by GitHub Pages from the repo 
 ## Pages
 | File | Purpose |
 |---|---|
-| `index.html` | Home: logo preloader, hero slideshow, proof bento, service panels, pinned City Hall rail, story list with hover previews, reviews, process, photo wall, date check with live day/sunset feedback |
+| `index.html` | Home: logo preloader, photo-trail hero (her photos pop out as prints on cursor move, tap or by themselves), proof bento, service panels, pinned City Hall rail, story list with hover previews, reviews, process, photo wall, date check with live day/sunset feedback |
 | `city-hall.html` | Main page of the pitch: collection builder, side-by-side collections, **insider's map** (a drawn sketch of City Hall with six pinned spots), **day planner** (date + ceremony time + collection → timeline, sunset and golden hour), filterable gallery with lightbox, FAQ, quick booking form |
 | `weddings.html` | Approach, 12 wedding stories (swipeable on phones), **coverage sizer** (hours → images at ~75/hour), filterable gallery |
 | `family.html` | Playdate sessions, two session types, "tricks", gallery, **playdate planner** (playground + date → moodboard, Lydia's words, golden-hour time) |
@@ -18,6 +18,9 @@ A static, multi-page site with no backend, served by GitHub Pages from the repo 
 | `404.html` | Friendly not-found page |
 
 Add `?notes=1` to any URL to turn on **notes mode**: numbered pins on the live site explain each feature (it stays on while browsing; "Hide" turns it off).
+
+## Art direction (v4)
+Each page opens differently: Home is an ink poster with a photo trail; City Hall is ink with the photo opening out of an arched window on scroll; Weddings is brick red with two rows of stories that move with scroll speed and direction; Family is sand with a fanned deck of prints that spreads on scroll; About sets Lydia's portrait into the headline; Kind Words and Contact use ink heroes. Marquees react to scroll speed and reverse when you scroll up.
 
 ## How it works
 - **Page changes happen in place.** A panel carrying the next page's name covers the screen, the next page's `<main>` is fetched and swapped in underneath, the title/meta/nav and address bar update, then the panel lifts. Back/forward, deep links and `#section` links work. It falls back to a normal page load on any error, after a new deploy (the `main.js?v=` version differs) and with reduced motion. This avoids the iPhone Chrome/Safari jump that happens during normal page loads.
