@@ -23,7 +23,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = os.path.join(ROOT, "_build", "pages")
 IMG = os.path.join(ROOT, "assets", "img")
-VER = "1.0.0"
+VER = "1.1.0"
 
 NAV = [
     ("city-hall", "city-hall.html", "City Hall", "ch-doors-burst"),
@@ -102,24 +102,13 @@ def header(active):
 
 FOOTER = '''
 <footer class="ftr">
-  <div class="ftr__cta wrap">
-    <div class="ftr__cta-l">
-      <p class="label label--light"><i class="dot"></i>Now booking 2026 &amp; 2027</p>
-      <a href="contact.html" class="ftr__big" data-cursor="Say hi">
-        <span class="ftr__big-line">Let&rsquo;s do</span>
-        <span class="ftr__big-line"><em>this.</em> <span class="ftr__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span>
-      </a>
-      <p class="ftr__sub">I create custom packages based on what you need and what&rsquo;s important to you.</p>
-    </div>
-    <div class="ftr__stack">
-      <div class="ftr__card">
-        <div class="ftr__card-img">%LYDIA%</div>
-        <div><h3>Every enquiry is read by me, <em>personally.</em></h3><p>Usually within 24 hours, if not sooner.</p></div>
-        <div class="btn-row"><a class="btn btn--poppy" href="contact.html" data-magnetic><span>Start your enquiry</span><i class="btn__dot"></i></a></div>
-        <div class="ftr__meta"><div><b>24h</b><span>reply time</span></div><div><b>100+</b><span>City Hall weddings</span></div><div><b>20 yrs</b><span>experience</span></div></div>
-      </div>
-    </div>
+  <div class="ftr__lead wrap">
+    <div class="ftr__lydia">%LYDIA%<div><b>Every enquiry is read by me, <em>personally.</em></b><span class="label label--light">Usually within 24 hours, if not sooner</span></div></div>
+    <a class="btn btn--poppy" href="contact.html" data-magnetic><span>Start your enquiry</span><i class="btn__dot"></i></a>
   </div>
+  <a class="ftr__go" href="contact.html" data-cursor="Say hi" aria-label="Let&rsquo;s do this: check your date">
+    <div class="marquee" style="--speed:34s" aria-hidden="true"><div class="marquee__track"><span class="ftr__go-item">Let&rsquo;s do <em>this.</em> <span class="ftr__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span><span class="ftr__go-item">Check your <em>date.</em> <span class="ftr__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span><span class="ftr__go-item">Let&rsquo;s do <em>this.</em> <span class="ftr__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span><span class="ftr__go-item">Check your <em>date.</em> <span class="ftr__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span></div></div>
+  </a>
   <div class="ftr__strip" aria-hidden="true">
     <div class="ftr__strip-track">
       %STRIP%
@@ -149,7 +138,6 @@ FOOTER = '''
       </form>
     </div>
   </div>
-  <div class="ftr__word" aria-hidden="true">Daniller</div>
   <div class="ftr__base wrap">
     <span>&copy; <span data-year>2026</span> Daniller Photography</span>
     <span>San Francisco Bay Area &middot; Los Angeles &middot; Worldwide</span>
@@ -166,7 +154,7 @@ HEAD_SCRIPT = """<script>(function(d){d.classList.replace('no-js','js');try{if(s
 def page(meta, body):
     strip = "".join(f'<figure>{img(n, "", "sizes=\"220px\"")}</figure>' for n in STRIP_IMGS * 2)
     title = meta["title"]
-    lydia = img('lydia-cats', 'Lydia Daniller', 'sizes="120px"')
+    lydia = img('lydia-portrait', 'Lydia Daniller', 'sizes="64px"')
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -221,6 +209,7 @@ def build():
         m = META_RE.match(src)
         meta = dict(l.split(": ", 1) for l in m.group(1).splitlines() if ": " in l)
         body = src[m.end():]
+        body = re.sub(r"\(\d\d\) &mdash; ", "", body)
         body = IMG_RE.sub(lambda mm: img(mm.group(1), mm.group(2), mm.group(3) or ""), body)
         out = page(meta, body)
         open(os.path.join(ROOT, fn), "w", encoding="utf-8").write(out)

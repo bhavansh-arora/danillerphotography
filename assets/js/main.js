@@ -246,7 +246,7 @@
       gsap.to($('.hero__content', hero), { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to($('.hero__bg', hero), { scale: .94, borderRadius: 40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
-    const ph = $('.phero__media img');
+    const ph = $('.phero__media img, .phero__side-clip img');
     if (ph) gsap.fromTo(ph, { yPercent: -8 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: ph.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     // Timeline line
     $$('.timeline').forEach(tl => {
@@ -364,6 +364,22 @@
 
   /* ---------------- Hover image list ---------------- */
   $$('[data-hlist]').forEach(list => {
+    const pv = list.closest('.stories') && $('.stories__preview', list.closest('.stories'));
+    if (pv) {
+      const pimgs = $$('img', pv), cap = $('[data-pv-cap]', pv), loc = $('[data-pv-loc]', pv), num = $('[data-pv-num]', pv);
+      const rows = $$('[data-img]', list);
+      const set = row => {
+        const k = rows.indexOf(row); if (k < 0) return;
+        rows.forEach(r => r.classList.toggle('is-current', r === row));
+        pimgs.forEach((im, j) => im.classList.toggle('is-on', j === k));
+        if (cap) cap.textContent = $('.hlist__name', row).textContent;
+        if (loc) loc.textContent = $('.hlist__loc', row).textContent;
+        if (num) num.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(rows.length).padStart(2, '0');
+      };
+      rows.forEach(r => { r.addEventListener('mouseenter', () => set(r)); r.addEventListener('focus', () => set(r)); });
+      set(rows[0]);
+      return;
+    }
     if (!fine) return;
     const box = document.createElement('div'); box.className = 'hover-img';
     const im = document.createElement('img'); im.alt = ''; box.appendChild(im); document.body.appendChild(box);

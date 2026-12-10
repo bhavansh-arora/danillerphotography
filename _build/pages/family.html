@@ -2,35 +2,26 @@
 title: Family Photography San Francisco | Playful Family Sessions | Daniller Photography
 desc: Playful family photography in San Francisco and the Bay Area. Sessions organised like playdates, out exploring or at home, by Lydia Daniller.
 nav: family
-body: page-family
+body: page-family hdr-dark
 og: fam-golden-gate
 -->
-<section class="phero">
-  <div class="wrap">
-    <div class="phero__crumbs label" data-reveal><a href="index.html">Home</a><span>/</span><span style="color:var(--paper)">Family</span></div>
-    <div class="phero__top">
+<section class="phero phero--collage phero--butter">
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      <div class="phero__crumbs label" data-reveal><a href="index.html">Home</a><span>/</span><span>Family</span></div>
       <h1 class="phero__title" data-split>Let&rsquo;s play and <em class="accent">take pictures!</em></h1>
-      <div class="badge" style="background:var(--blush)" data-reveal>
-        <svg class="badge__ring" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring4" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#ring4">Real smiles &bull; Real giggles &bull; Real smiles &bull; Real giggles &bull;</textPath></text></svg>
-        <span class="badge__core" style="font-size:44px">:)</span>
-      </div>
+      <p class="lede" data-reveal>I organise family photo shoots like playdates. We&rsquo;ll pick a spot that&rsquo;s fun to explore, and I&rsquo;ll document you playing and adventuring as a family.</p>
+      <p class="phero__note" data-reveal>I want to capture real smiles and giggles. I have a few tricks up my sleeve to disarm the shy, and you&rsquo;re welcome to steal them.</p>
+      <div class="btn-row" data-reveal><a class="btn btn--poppy" href="contact.html?type=family" data-magnetic><span>Book a playdate</span><i class="btn__dot"></i></a><a class="btn btn--ghost" href="#gallery">See families</a></div>
+      <div class="phero__chips phero__chips--static" data-reveal><span class="chip chip--poppy"><b>Playdate</b>style sessions</span><span class="chip"><b>Outdoors</b>or at home</span><span class="chip chip--solid"><b>1 pigeon</b>(stuffed)</span></div>
     </div>
-    <div class="phero__intro">
-      <p class="lede lede--wide" data-reveal>I organise family photo shoots like playdates. We&rsquo;ll pick a spot that&rsquo;s fun to explore, and I&rsquo;ll document you playing and adventuring as a family.</p>
-      <div data-reveal style="--d:.1s">
-        <p style="color:var(--muted-light);max-width:46ch">I want to capture real smiles and giggles. I have a few tricks up my sleeve to disarm the shy, and you&rsquo;re welcome to steal them.</p>
-        <div class="btn-row mt-m"><a class="btn btn--poppy" href="contact.html?type=family" data-magnetic><span>Book a playdate</span><i class="btn__dot"></i></a><a class="btn btn--ghost" style="color:var(--paper)" href="#gallery">See families</a></div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="phero__media">
-      {{img fam-golden-gate|A family laughing on a beach with the Golden Gate Bridge behind|eager sizes="100vw"}}
-      <div class="phero__chips">
-        <span class="chip chip--poppy"><b>Playdate</b>style sessions</span>
-        <span class="chip"><b>Outdoors</b>or at home</span>
-        <span class="chip chip--solid"><b>1 pigeon</b>(stuffed)</span>
-      </div>
+    <div class="pcollage pcollage--fam" data-reveal>
+      <figure class="p1">{{img fam-golden-gate|A family laughing on a beach with the Golden Gate Bridge behind|eager sizes="(max-width: 1024px) 60vw, 30vw"}}<figcaption>Baker Beach</figcaption></figure>
+      <figure class="p2" data-float="24">{{img fam-tower|A girl standing on her dad&rsquo;s shoulders against a blue wall|eager sizes="(max-width: 1024px) 40vw, 20vw"}}<figcaption>human tower</figcaption></figure>
+      <figure class="p3">{{img fam-jump-cat|A mother and daughter jumping in the street with their cat|sizes="(max-width: 1024px) 40vw, 20vw"}}<figcaption>+ the cat</figcaption></figure>
+      <figure class="p4" data-float="16">{{img fam-gg-swing|Parents swinging their son between them on the beach|sizes="(max-width: 1024px) 46vw, 22vw"}}<figcaption>one, two, three, wheee</figcaption></figure>
+      <div class="badge"><svg class="badge__ring" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring4" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#ring4">Real smiles &bull; Real giggles &bull; Real smiles &bull; Real giggles &bull;</textPath></text></svg><span class="badge__core" style="font-size:44px">:)</span></div>
+      <span class="sticker sticker--poppy">Playdates, not photoshoots</span>
     </div>
   </div>
 </section>
@@ -141,7 +132,7 @@ og: fam-golden-gate
       <div class="cta-big__float" style="right:0;top:8%">{{img fam-tower||sizes="190px"}}</div>
       <span class="label"><i class="dot"></i>Weekends book first</span>
       <h2 class="h-xl" data-split>Book a family <em>playdate.</em></h2>
-      <p class="lede" style="color:rgba(245,239,230,.9);max-width:44ch" data-reveal>Pick a date and how you&rsquo;d like to play. II&rsquo;ll reply within a day with ideas for the perfect spot.rsquo;ll reply within 24 hours with ideas for the perfect spot.</p>
+      <p class="lede" style="color:rgba(245,239,230,.9);max-width:44ch" data-reveal>Pick a date and how you&rsquo;d like to play. I&rsquo;ll reply within 24 hours with ideas for the perfect spot.</p>
       <form class="datecheck" action="contact.html" method="get" data-reveal style="width:min(100%, 900px)">
         <input type="hidden" name="type" value="family">
         <div class="field"><label for="f-date">Preferred date</label><input id="f-date" type="date" name="date"></div>

@@ -165,7 +165,10 @@ og: hero-jump
         <h2 class="h-lg" data-split>I know this building like <em class="accent">my own home.</em></h2>
         <p class="lede mt-m" style="color:var(--muted-light)">City Hall is one of the most beautiful venues in San Francisco, and the road to marriage equality passed right through it. After 100+ ceremonies here, I&rsquo;ll walk you through check-in and to the most picturesque spots, minus the guesswork.</p>
       </div>
-      <div class="btn-row mt-m"><a class="btn btn--poppy" href="city-hall.html" data-magnetic><span>Plan your City Hall day</span><i class="btn__dot"></i></a></div>
+      <div>
+        <ul class="facts"><li><b>100+</b><span>ceremonies documented</span></li><li><b>6</b><span>favourite corners</span></li><li><b>2&ndash;3<small style="font-size:.5em"> wks</small></b><span>to your gallery</span></li></ul>
+        <div class="btn-row mt-m"><a class="btn btn--poppy" href="city-hall.html" data-magnetic><span>Plan your City Hall day</span><i class="btn__dot"></i></a></div>
+      </div>
     </div>
     <article class="spot">
       <div class="media zoom">{{img ch-polk-doors|Newlyweds kissing in the gilded doorway of San Francisco City Hall|sizes="(max-width: 900px) 80vw, 34vw"}}</div>
@@ -219,18 +222,34 @@ og: hero-jump
 <section class="sec" id="stories">
   <div class="wrap">
     <div class="shead" data-line><span class="label"><i class="dot"></i>(04) &mdash; Love stories</span><a class="label link" href="weddings.html">All weddings</a></div>
-    <div class="flex-between" style="margin-bottom:clamp(28px,3.4vw,52px)">
-      <h2 class="h-xl" data-split>From the Alps <em class="accent">to the Presidio.</em></h2>
-      <p class="lede muted" data-reveal>Lederhosen in Tyrol, mist under an oak tree, a cable car to Baker Beach. Hover a story, then step inside.</p>
-    </div>
-    <div class="hlist" data-hlist>
-      <a class="hlist__row" href="weddings.html#alps" data-img="assets/img/alps-800.webp" data-reveal><span class="hlist__num">01</span><span class="hlist__name">Austrian Alps</span><span class="hlist__loc">Tyrol, Austria</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#nicasio" data-img="assets/img/nicasio-twirl-800.webp" data-reveal><span class="hlist__num">02</span><span class="hlist__name">Rancho Nicasio</span><span class="hlist__loc">West Marin</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#city-club" data-img="assets/img/city-club-800.webp" data-reveal><span class="hlist__num">03</span><span class="hlist__name">The City Club</span><span class="hlist__loc">San Francisco</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#piedmont" data-img="assets/img/piedmont-bride-800.webp" data-reveal><span class="hlist__num">04</span><span class="hlist__name">Piedmont Hall</span><span class="hlist__loc">East Bay Redwoods</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#cable-car" data-img="assets/img/cable-car-800.webp" data-reveal><span class="hlist__num">05</span><span class="hlist__name">Classic Cable Car</span><span class="hlist__loc">Fort Point to Baker Beach</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#golden-gate-club" data-img="assets/img/golden-gate-club-800.webp" data-reveal><span class="hlist__num">06</span><span class="hlist__name">Golden Gate Club</span><span class="hlist__loc">San Francisco Presidio</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="hlist__row" href="weddings.html#oak-tree" data-img="assets/img/oak-tree-800.webp" data-reveal><span class="hlist__num">07</span><span class="hlist__name">Love Under the Oak Tree</span><span class="hlist__loc">Northern California</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+    <div class="stories">
+      <div>
+        <div class="stories__head">
+          <h2 class="h-xl" data-split>From the Alps <em class="accent">to the Presidio.</em></h2>
+          <p class="lede muted" data-reveal>Lederhosen in Tyrol, mist under an oak tree, a cable car to Baker Beach. Hover a story, then step inside.</p>
+        </div>
+        <div class="hlist" data-hlist>
+          <a class="hlist__row" href="weddings.html#alps" data-img="assets/img/alps-800.webp" data-reveal><span class="hlist__num">01</span><span class="hlist__name">Austrian Alps</span><span class="hlist__loc">Tyrol, Austria</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#nicasio" data-img="assets/img/nicasio-twirl-800.webp" data-reveal><span class="hlist__num">02</span><span class="hlist__name">Rancho Nicasio</span><span class="hlist__loc">West Marin</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#city-club" data-img="assets/img/city-club-800.webp" data-reveal><span class="hlist__num">03</span><span class="hlist__name">The City Club</span><span class="hlist__loc">San Francisco</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#piedmont" data-img="assets/img/piedmont-bride-800.webp" data-reveal><span class="hlist__num">04</span><span class="hlist__name">Piedmont Hall</span><span class="hlist__loc">East Bay Redwoods</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#cable-car" data-img="assets/img/cable-car-800.webp" data-reveal><span class="hlist__num">05</span><span class="hlist__name">Classic Cable Car</span><span class="hlist__loc">Fort Point to Baker Beach</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#golden-gate-club" data-img="assets/img/golden-gate-club-800.webp" data-reveal><span class="hlist__num">06</span><span class="hlist__name">Golden Gate Club</span><span class="hlist__loc">San Francisco Presidio</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="hlist__row" href="weddings.html#oak-tree" data-img="assets/img/oak-tree-800.webp" data-reveal><span class="hlist__num">07</span><span class="hlist__name">Love Under the Oak Tree</span><span class="hlist__loc">Northern California</span><span class="circle-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        </div>
+      </div>
+      <aside class="stories__preview" aria-hidden="true">
+        <div class="stories__frame">
+          {{img alps|Austrian Alps wedding story|sizes="(max-width: 1024px) 1px, 38vw" class="is-on"}}
+          {{img nicasio-twirl|Rancho Nicasio wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          {{img city-club|The City Club wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          {{img piedmont-bride|Piedmont Hall wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          {{img cable-car|Classic Cable Car wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          {{img golden-gate-club|Golden Gate Club wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          {{img oak-tree|Love Under the Oak Tree wedding story|sizes="(max-width: 1024px) 1px, 38vw"}}
+          <div class="stories__cap"><span data-pv-num>01 / 07</span><b data-pv-cap>Austrian Alps</b><span data-pv-loc></span></div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -275,6 +294,11 @@ og: hero-jump
         <h2 class="h-xl" data-split>Easy as <em class="accent">saying yes.</em></h2>
         <p class="lede muted mt-m" data-reveal>A shoot with me feels like hanging out with a good friend. Booking should feel the same: simple, warm and quick.</p>
         <div class="btn-row mt-l" data-reveal><a class="btn btn--poppy" href="contact.html" data-magnetic><span>Start step one</span><i class="btn__dot"></i></a></div>
+        <div class="process__pics" data-reveal>
+          <figure>{{img confetti-exit|Newlyweds walking through a shower of confetti|sizes="(max-width: 900px) 50vw, 20vw"}}<figcaption>step 3</figcaption></figure>
+          <figure>{{img table-laugh|Wedding guests laughing around a dinner table|sizes="(max-width: 900px) 50vw, 20vw"}}<figcaption>step 4: relive it</figcaption></figure>
+          <span class="sticker">no stiff poses</span>
+        </div>
       </div>
       <div class="stack">
         <div class="stack-card"><span class="stack-card__num">01</span><h3>Say hello</h3><p>Tell me your date and what matters most. The enquiry takes about two minutes, and I usually reply within 24 hours, if not sooner.</p><div class="pills"><span class="pill">2-minute form</span><span class="pill">Reply in 24h</span></div></div>

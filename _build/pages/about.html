@@ -5,33 +5,21 @@ nav: about
 body: page-about
 og: lydia-portrait
 -->
-<section class="phero">
-  <div class="wrap">
-    <div class="phero__crumbs label" data-reveal><a href="index.html">Home</a><span>/</span><span style="color:var(--paper)">Meet Lydia</span></div>
-    <div class="phero__top">
+<section class="phero phero--split">
+  <div class="phero__grid">
+    <div class="phero__copy">
+      <div class="phero__crumbs label" data-reveal><a href="index.html">Home</a><span>/</span><span>Meet Lydia</span></div>
       <h1 class="phero__title" data-split>Hi, I&rsquo;m <em class="accent">Lydia.</em></h1>
-      <div class="badge" data-reveal>
-        <svg class="badge__ring" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring5" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#ring5">Pucker up, buttercup &bull; Pucker up, buttercup &bull;</textPath></text></svg>
-        <span class="badge__core">20<small>years</small></span>
-      </div>
+      <p class="lede" data-reveal>I photograph weddings, families and other events in an authentic and playful way. My style is documentary event photography, infused with joy.</p>
+      <p class="phero__note" data-reveal>I&rsquo;m most inspired by real people and their stories. Twenty years in, that hasn&rsquo;t changed one bit.</p>
+      <div class="btn-row" data-reveal><a class="btn btn--poppy" href="contact.html" data-magnetic><span>Say hello</span><i class="btn__dot"></i></a><a class="btn btn--ghost" style="color:var(--paper)" href="#story">Read my story</a></div>
+      <div class="phero__chips phero__chips--static" data-reveal><span class="chip chip--poppy"><b>UC Berkeley</b>comparative lit</span><span class="chip"><b>Paris</b>photo lab alum</span><span class="chip chip--solid"><b>SF &amp; LA</b>home bases</span></div>
     </div>
-    <div class="phero__intro">
-      <p class="lede lede--wide" data-reveal>I photograph weddings, families and other events in an authentic and playful way. My style is documentary event photography, infused with joy.</p>
-      <div data-reveal style="--d:.1s">
-        <p style="color:var(--muted-light);max-width:46ch">I&rsquo;m most inspired by real people and their stories. Twenty years in, that hasn&rsquo;t changed one bit.</p>
-        <div class="btn-row mt-m"><a class="btn btn--poppy" href="contact.html" data-magnetic><span>Say hello</span><i class="btn__dot"></i></a><a class="btn btn--ghost" style="color:var(--paper)" href="#story">Read my story</a></div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="phero__media">
-      {{img lydia-scarf|Lydia Daniller leaning on a railing wearing a patterned scarf|eager sizes="100vw" style="object-position:50% 30%"}}
-      <div class="phero__chips">
-        <span class="chip chip--poppy"><b>UC Berkeley</b>comparative lit</span>
-        <span class="chip"><b>Paris</b>photo lab alum</span>
-        <span class="chip chip--solid"><b>SF &amp; LA</b>home bases</span>
-      </div>
-    </div>
+    <figure class="phero__side">
+      <div class="phero__side-clip">{{img lydia-scarf|Lydia Daniller leaning on a railing wearing a patterned scarf|eager sizes="(max-width: 1024px) 100vw, 48vw" style="object-position:50% 30%"}}</div>
+      <div class="badge" data-reveal><svg class="badge__ring" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring5" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#ring5">Pucker up, buttercup &bull; Pucker up, buttercup &bull;</textPath></text></svg><span class="badge__core">20<small>years</small></span></div>
+      <span class="sticker" style="right:clamp(16px,3vw,48px);bottom:clamp(20px,3vw,48px);transform:rotate(-6deg)">Proud auntie of three</span>
+    </figure>
   </div>
 </section>
 
