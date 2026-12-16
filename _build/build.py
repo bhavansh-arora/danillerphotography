@@ -181,7 +181,8 @@ def page(meta, body, slug):
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
-<meta charset="utf-8">{meta.get('base', '')}
+<meta charset="utf-8">
+<meta name="robots" content="noindex">{meta.get('base', '')}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{meta['desc']}">
